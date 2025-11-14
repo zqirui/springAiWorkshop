@@ -1,0 +1,36 @@
+<!-- Thymeleaf -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="chatFragmentText" class="mb-8">
+    <div class="inline-block bg-cyan-800 text-white p-2 ml-auto">You:
+        <div th:text="${in}">Message</div>
+    </div>
+    <div class="mt-4 bg-white h-full overflow-auto" th:utext="${outMessage}">Response</div></div>
+</div>
+<div th:fragment="chatFragmentAudio" class="mb-8">
+    <div class="inline-block bg-cyan-800 text-white p-2 ml-auto">You:
+        <div th:text="${in}">Message</div>
+    </div>
+    <div class="mt-4 bg-white h-full overflow-auto">
+        <figure>
+            <audio controls>
+                <source th:src="${outAudio}" type="audio/mpeg">
+            </audio>
+            <figcaption th:utext="${outMessage}">Listen:</figcaption>
+        </figure>
+    </div>
+</div>
+<div th:fragment="chatFragmentImage" class="mb-8">
+    <div class="inline-block bg-cyan-800 text-white p-2 ml-auto">You:
+        <div th:text="${in}">Message</div>
+    </div>
+    <div class="mt-4 bg-white h-full overflow-auto">
+        <figure>
+            <img th:src="${outImage}" />
+            <figcaption th:utext="${outMessage}"></figcaption>
+        </figure>
+    </div>
+</div>
+</body>
+</html>

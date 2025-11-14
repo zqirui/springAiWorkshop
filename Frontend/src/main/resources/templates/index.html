@@ -1,0 +1,44 @@
+<!-- Thymeleaf -->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Spring AI Frontend</title>
+    <script src="https://unpkg.com/htmx.org@1.9.12"
+            integrity="sha384-ujb1lZYygJmzgSwoxRggbCHcjc0rB2XoQrxeTUQyRjrOnlCoYta87iKBWq3EsdM2"
+            crossorigin="anonymous"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        function scrollToBottom(element) {
+            element.scrollTop = element.scrollHeight;
+        }
+    </script>
+</head>
+<body  class="h-screen bg-white">
+<div class="flex h-full">
+
+    <main class="flex flex-col p-4 w-full max-w-full">
+
+        <h1 class="mb-4 text-2xl font-extrabold leading-none tracking-tight text-cyan-900">Simple Chat Frontend</h1>
+
+        <div id="chat" class="bg-gray-100 border-cyan-900 border-2 flex-1 p-4 h-full overflow-auto"></div>
+
+        <div>
+            <form
+                    class="w-full"
+                    hx-post="/ask"
+                    hx-swap="beforeend"
+                    hx-target="#chat"
+                    hx-on="htmx:afterRequest: document.getElementById('message').value = '';scrollToBottom(document.getElementById('chat'));">
+                <div class="flex items-center bg-cyan-900 p-2 shadow-md">
+                    <input type="text" name="message" id="message" class="font-bold bg-white outline-1 text-cyan-900 py-2 px-4 w-full" aria-label="Enter your message" placeholder="Enter your message here"/>
+                    <input type="submit" value="Submit" class="bg-amber-500 hover:bg-amber-400 text-black font-bold p-2 ml-2" />
+                </div>
+            </form>
+        </div>
+        <div class="text-center pt-4">
+            <a class="underline" href="https://thorben-janssen.com/category/ai/">Learn more about Spring AI</a>
+        </div>
+    </main>
+</div>
+</body>
+</html>

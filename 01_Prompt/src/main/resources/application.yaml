@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: 01_Prompt
+
+  ai:
+#    ollama:
+#      chat:
+#        model: gemma3
+    openai:
+      # eigener Key Vault verwenden
+      api-key: ...
+
+
+  mvc:
+    log-request-details: true
+
+logging:
+    level:
+      org:
+        springframework:
+          ai: DEBUG
+          web: DEBUG
+
+
+server:
+  error:
+    include-message: always
